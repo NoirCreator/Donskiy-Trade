@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donskiy Trade</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080a08;color:white;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:18px 16px 95px}
+header{display:flex;justify-content:center;align-items:center;margin:8px 0 30px}
+.island{background:#000;border:1px solid #252925;border-radius:30px;padding:8px 16px;display:flex;align-items:center;gap:9px;min-height:42px;cursor:pointer}
+.avatar{width:24px;height:24px;border-radius:50%;background:#b6ff64;color:#101510;display:grid;place-items:center;font-weight:800;font-size:12px}
+.island span{font-size:13px;font-weight:600}
+h1{font-size:25px;margin:0 0 5px}
+.muted{color:#858b84;font-size:13px}
+.card{background:#141814;border:1px solid #252c25;border-radius:20px;padding:20px;margin-top:17px}
+.balance{font-size:34px;font-weight:750;margin:12px 0}
+.green{color:#b6ff64}
+.actions{display:flex;gap:10px;margin-top:20px}
+.action{flex:1;background:#242d23;border:0;color:#b6ff64;padding:13px;border-radius:12px;font-weight:600}
+.section-title{font-size:17px;font-weight:700;margin:26px 2px 12px}
+.item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #292e29}
+.item:last-child{border:0}
+.coin{width:38px;height:38px;border-radius:50%;background:#283128;display:grid;place-items:center;color:#b6ff64;font-weight:bold}
+.item-info{flex:1}
+.item-info strong{display:block;font-size:14px}
+.item-info small{color:#858b84;font-size:12px}
+.amount{font-size:14px;font-weight:650}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101410;border-top:1px solid #252c25;display:flex;justify-content:space-around;padding:13px 5px calc(13px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#858b84;font-size:12px}
+nav button.active{color:#b6ff64}
+.page{display:none}
+.page.active{display:block}
+input{width:100%;padding:14px;border:1px solid #343b34;background:#090c09;border-radius:12px;color:white;font-size:16px;margin:8px 0 14px}
+button{cursor:pointer}
+.primary{width:100%;padding:14px;border:0;border-radius:12px;background:#b6ff64;color:#101510;font-weight:750;margin-top:8px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.small-label{font-size:10px;color:#899087;letter-spacing:1px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:#151a15;border:1px solid #343b34;border-radius:20px;padding:22px;width:100%;max-width:380px}
+.close{float:right;background:none;border:0;color:white;font-size:22px}
+.notice{font-size:10px;color:#858b84;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="island" onclick="openProfile()">
+  <div class="avatar" id="avatar">D</div>
+  <span id="nickname">Donskiy</span>
+ </div>
+</header>
+
+<main>
+<section id="wallet" class="page active">
+ <div class="row"><div><h1>Wallet</h1><div class="muted">Your portfolio</div></div><span class="green">● Online</span></div>
+ <div class="card">
+  <div class="small-label">TOTAL BALANCE · SIMULATOR</div>
+  <div class="balance" id="balance">$125,840.50</div>
+  <div class="green" id="profit">+$2,450.80 (2.4%)</div>
+  <div class="actions">
+   <button class="action" onclick="showPage('trade')">Trade</button>
+   <button class="action" onclick="showPage('p2p')">P2P</button>
+  </div>
+ </div>
+ <div class="section-title">Recent activity</div>
+ <div class="card" id="history"></div>
+ </section>
+
+<section id="trade" class="page">
+ <h1>Futures</h1><p class="muted">Trading simulator</p>
+ <div class="card">
+  <div class="row"><strong>BTC / USDT</strong><span class="green">+2.45%</span></div>
+  <div class="balance">$98,420.50</div>
+  <div class="muted">Simulated market price</div>
+ </div>
+ <div class="card">
+  <div class="row"><strong>ETH / USDT</strong><span class="green">+1.82%</span></div>
+  <div class="balance">$3,420.80</div>
+  <div class="muted">Simulated market price</div>
+ </div>
+ </section>
+
+<section id="p2p" class="page">
+ <h1>P2P Market</h1><p class="muted">Example offers · simulated</p>
+ <div class="card"><strong>Buy USDT</strong><p class="muted">Price: $1.00 · Example offer</p></div>
+ <div class="card"><strong>Sell USDT</strong><p class="muted">Price: $1.01 · Example offer</p></div>
+ </section>
+
+<section id="profile" class="page">
+ <h1>Profile</h1>
+ <div class="card" onclick="editProfile()" style="cursor:pointer">
+  <div class="row"><div class="row" style="gap:12px"><div class="avatar" id="profileAvatar">D</div><strong id="profileName">Donskiy</strong></div><span class="muted">Edit ›</span></div>
+ </div>
+ <div class="card">
+  <div class="small-label">ACCOUNT</div>
+  <p>Personal account</p>
+  <p class="muted">Donskiy Trade Simulator</p>
+ </div>
+ <div class="card" onclick="pinPrompt()" style="cursor:pointer">
+  <div class="row"><strong>PIN-Code</strong><span class="green">Creator Panel ›</span></div>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="showPage('wallet',this)">Wallet</button>
+ <button onclick="showPage('trade',this)">Futures</button>
+ <button onclick="showPage('p2p',this)">P2P</button>
+ <button onclick="showPage('profile',this)">Profile</button>
+</nav>
+
+<div class="modal" id="creator">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal('creator')">×</button>
+  <h2>Creator Panel</h2>
+  <p class="muted">Simulator controls</p>
+  <label class="muted">Balance (USD)</label>
+  <input id="newBalance" type="number" step="0.01">
+  <label class="muted">Profit</label>
+  <input id="newProfit" type="text" placeholder="+$2,450.80">
+  <button class="primary" onclick="saveBalance()">Save changes</button>
+  <div class="section-title">Add history entry</div>
+  <input id="entryName" placeholder="Example: BTC/USDT trade">
+  <input id="entryAmount" placeholder="Example: +340.00">
+  <button class="primary" onclick="addEntry()">Add entry</button>
+  <button class="action" style="width:100%;margin-top:12px" onclick="changePin()">Change PIN</button>
+ </div>
+</div>
+
+<div class="modal" id="profileModal">
+ <div class="modal-box">
+  <button class="close" onclick="closeModal('profileModal')">×</button>
+  <h2>Edit profile</h2>
+  <label class="muted">Nickname</label>
+  <input id="editName" maxlength="20">
+  <label class="muted">Avatar letter</label>
+  <input id="editAvatar" maxlength="2">
+  <button class="primary" onclick="saveProfile()">Save profile</button>
+ </div>
+</div>
+
+<p class="notice">Fictional trading simulator · No real funds or transactions</p>
+
+<script>
+let data=JSON.parse(localStorage.getItem('dt_data')||'null')||{
+ balance:125840.50,profit:'+2,450.80 (2.4%)',
+ name:'Donskiy',avatar:'D',
+ history:[
+  {name:'BTC/USDT',date:'Today · Trade',amount:'+340.00'},
+  {name:'ETH/USDT',date:'Yesterday · Trade',amount:'-85.00'},
+  {name:'USDT Deposit',date:'10 Dec · Deposit',amount:'+1,000.00'}
+ ]
+};
+let pin=localStorage.getItem('dt_pin')||'2580';
+
+function persist(){localStorage.setItem('dt_data',JSON.stringify(data))}
+function render(){
+ document.getElementById('balance').textContent='$'+Number(data.balance).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('profit').textContent=data.profit;
+ document.getElementById('nickname').textContent=data.name;
+ document.getElementById('profileName').textContent=data.name;
+ document.getElementById('avatar').textContent=data.avatar;
+ document.getElementById('profileAvatar').textContent=data.avatar;
+ document.getElementById('history').innerHTML=data.history.map(x=>`
+ <div class="item"><div class="coin">₮</div><div class="item-info"><strong>${safe(x.name)}</strong><small>${safe(x.date)}</small></div><div class="amount ${x.amount.startsWith('+')?'green':''}">${safe(x.amount)}</div></div>`).join('');
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[['wallet','trade','p2p','profile'].indexOf(id)].classList.add('active');
+}
+function openProfile(){showPage('profile')}
+function editProfile(){
+ document.getElementById('editName').value=data.name;
+ document.getElementById('editAvatar').value=data.avatar;
+ document.getElementById('profileModal').classList.add('show');
+}
+function saveProfile(){
+ data.name=document.getElementById('editName').value.trim()||'Donskiy';
+ data.avatar=document.getElementById('editAvatar').value.trim()||'D';
+ persist();render();closeModal('profileModal');
+}
+function pinPrompt(){
+ let entered=prompt('Enter Creator PIN');
+ if(entered===null)return;
+ if(entered===pin){
+  document.getElementById('newBalance').value=data.balance;
+  document.getElementById('newProfit').value=data.profit;
+  document.getElementById('creator').classList.add('show');
+ }else alert('Incorrect PIN');
+}
+function saveBalance(){
+ let v=Number(document.getElementById('newBalance').value);
+ if(!Number.isFinite(v)||v<0){alert('Enter a valid balance');return}
+ data.balance=v;
+ data.profit=document.getElementById('newProfit').value;
+ persist();render();alert('Saved'); 
+}
+function addEntry(){
+ let name=document.getElementById('entryName').value.trim();
+ let amount=document.getElementById('entryAmount').value.trim();
+ if(!name||!amount){alert('Fill in both fields');return}
+ data.history.unshift({name,date:'Just now · Simulator',amount});
+ persist();render();
+ document.getElementById('entryName').value='';
+ document.getElementById('entryAmount').value='';
+}
+function changePin(){
+ let next=prompt('Enter new PIN (4-8 digits)');
+ if(!/^\d{4,8}$/.test(next||'')){alert('PIN must contain 4-8 digits');return}
+ pin=next;localStorage.setItem('dt_pin',pin);alert('PIN changed');
+}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+render();
+</script>
+</body>
+</html>
